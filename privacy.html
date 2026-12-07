@@ -48,7 +48,7 @@
     <article class="document" aria-labelledby="page-title">
       <header class="document-header">
         <h1 id="page-title">Privacy Policy</h1>
-        <p class="meta">Effective date: October 24, 2026</p>
+        <p class="meta">Effective date: December 7, 2026</p>
       </header>
 
       <p>This policy describes how the OmniCloud app for iPhone and iPad (“OmniCloud”, “the app”, “we”) handles
@@ -81,6 +81,8 @@
               <td>Connecting directly to your servers</td></tr>
             <tr><td>Cloudflare API tokens and separate server-purchasing credentials</td><td>Separate device Keychain storage; not included in iCloud sync</td>
               <td>Using the Cloudflare workspace or placing orders with supported providers</td></tr>
+            <tr><td>Outbound proxy profiles and optional proxy passwords</td><td>Local storage (profiles) and separate device Keychain storage (passwords); not included in iCloud sync</td>
+              <td>Routing cloud API and sign-in requests through proxies you configure</td></tr>
             <tr><td>Account names, project and region identifiers, SSH profiles and trusted host keys</td><td>Local storage; eligible records also sync if you enable iCloud</td>
               <td>Showing and organizing your connected accounts</td></tr>
             <tr><td>Cached resource details: instance names, states, IP addresses, machine types, networks, firewall rules</td>
@@ -107,6 +109,8 @@
           projects you choose.</li>
         <li><code>openid</code> and <code>email</code>: to show which Google account is connected.</li>
       </ul>
+      <p>When signing in with Google, the app also uses Apple App Attest and Google App Check services to verify that the
+        sign-in request comes from an authentic copy of OmniCloud.</p>
       <p>When you connect a project and use its features, the app:</p>
       <ul>
         <li>Lists your Google Cloud projects so that you can choose one.</li>
@@ -153,13 +157,14 @@
         device. Each provider processes your requests under its own privacy policy.</p>
 
       <h2 id="sync">Optional iCloud sync</h2>
-      <p>iCloud sync is off by default and is available with a paid membership. When you turn it on, the app synchronizes
+      <p>iCloud sync is off by default and is available on eligible paid plans (Pro, Pro+ and Max). When you turn it on, the app synchronizes
         cloud-account records and credentials, supported provider sign-in tokens, SSH host profiles and credentials, trusted
         host keys, saved command snippets and selected account preferences to your own private CloudKit database. The app
         writes the record contents and credentials into CloudKit’s encrypted fields.</p>
-      <p>Resource caches, request logs, Cloudflare workspace connections, separate server-purchasing credentials and order
-        records are not included. Turning sync off stops synchronization on this device but keeps the existing iCloud
-        copy. The app provides a separate action to delete its iCloud data without deleting this device’s local data.</p>
+      <p>Resource caches, request logs, Cloudflare workspace connections, outbound proxy profiles, separate server-purchasing
+        credentials and order records are not included. Turning sync off stops synchronization on this device but keeps the
+        existing iCloud copy. The app provides a separate action in <em>Data &amp; Privacy</em> to delete its iCloud data
+        without deleting this device’s local data, and this deletion action remains available regardless of your current plan.</p>
 
       <h2 id="servers">Your servers and certificates</h2>
       <p>SSH, SFTP, terminal commands and server-management tools communicate directly with the servers you configure.
@@ -179,21 +184,28 @@
         duration and whether an API request or SSH connection failed. Paths and addresses can include resource identifiers.
         Request headers, bodies and URL query strings are omitted, and SSH command text is not recorded. The log stays on
         this device, is excluded from backups and iCloud sync, and is not sent to us.</p>
-      <p>When the log is opened or written, the app removes entries older than 30 days and keeps at most 50,000 entries.
+      <p>When the log is opened or written, the app removes entries older than 7 days and keeps at most 50,000 entries.
         You can also delete individual entries or clear the log in the app.</p>
 
       <h2 id="sharing">Sharing</h2>
       <p>The app sends information needed for the features you choose to the connected cloud provider, Cloudflare or your
         server. Optional iCloud sync uses your Apple account; subscription purchase and entitlement verification use Apple’s
-        App Store services. The app reads public European Central Bank exchange rates without including your cloud-account
-        or spending data in those requests. Certificate-related services are described above. We do not sell your data.</p>
+        App Store services. Google sign-in also uses Apple App Attest and Google App Check to verify app authenticity. The
+        app reads public European Central Bank exchange rates without including your cloud-account or spending data in those
+        requests. Website access checks send a credential-free HTTPS request from this device to the domain you configure.
+        If you assign an outbound proxy to an account, requests for that account pass through the proxy server you configured;
+        when you manually test a proxy’s connectivity, the app sends a credential-free request through that proxy to
+        <code>api.ipify.org</code> or <code>ifconfig.me</code> to verify its exit IP. Certificate-related services are
+        described above. We do not sell your data.</p>
 
       <h2 id="retention">Retention and deletion</h2>
       <ul>
         <li><em>Data &amp; Privacy</em> can clear cached resource data or remove this device’s connected accounts, SSH profiles,
-          Cloudflare connections, associated credentials, local order and website-task records, and request logs.</li>
+          Cloudflare connections, outbound proxy profiles, associated credentials, local order and website-task records, and
+          request logs.</li>
         <li>Removing local data turns iCloud sync off first and keeps the iCloud copy. Delete that copy separately using the
-          app’s iCloud data-deletion action.</li>
+          app’s iCloud data-deletion action in <em>Data &amp; Privacy</em>, which remains available regardless of your current
+          plan.</li>
         <li>Deleting the app removes its local database and cache. iOS can keep Keychain items after an app is deleted;
           use the app’s local data-removal action before uninstalling to remove its stored credentials. Uninstalling does
           not revoke provider access, cancel an Apple subscription or delete your iCloud copy.</li>

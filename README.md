@@ -18,17 +18,19 @@ phones and smaller iPad windows. Tables scroll within the article on narrow
 screens, and long URLs wrap. The provider directory uses two columns on wider
 screens and one column on phones. All pages follow the system light/dark appearance.
 
-The October 24, 2026 content update covers Amazon Web Services, Microsoft Azure,
-Google Cloud, Oracle Cloud Infrastructure, Hetzner Cloud, netcup and OVHcloud,
-plus the separate Cloudflare workspace and user-provided SSH servers. Capability
-descriptions follow the iOS app's provider registrations: Oracle, Hetzner and
-Google Cloud offer instance management; AWS, Azure, netcup and OVHcloud currently
-offer instance viewing. Cloudflare R2 browsing/downloads and Worker information
-are not described as full deployment or upload tools.
+The December 7, 2026 content update aligns the public site and legal pages with
+the OmniCloud iOS 1.0.0 release: full multi-cloud management across Amazon Web
+Services, Microsoft Azure, Google Cloud, Oracle Cloud Infrastructure, Hetzner
+Cloud, netcup and OVHcloud, plus the separate Cloudflare workspace, user-provided
+SSH servers and optional outbound proxies. Cloudflare R2 browsing/downloads and
+Worker information are not described as full deployment or upload tools.
 
-Privacy disclosures also cover optional private iCloud sync, server-side Nginx
-and certificate tasks, on-device request logs, subscriptions and the current
-Google project setup. Keep the Google API Limited Use disclosure and the existing
+Privacy and terms disclosures cover Plus, Pro, Pro+ and Max auto-renewable
+subscriptions, optional private iCloud sync (including plan-independent iCloud
+data deletion in Data & Privacy), server-side Nginx and certificate tasks,
+7-day on-device request logs, outbound proxy connectivity probes (`api.ipify.org`
+/ `ifconfig.me`), and Google sign-in with Apple App Attest / Google App Check.
+Keep the Google API Limited Use disclosure and the existing
 `privacy.html#google`, `privacy.html#other-providers` and `privacy.html#revoke`
 URLs when updating these pages. Policy effective dates change when the content
 changes; they are not the date of a visual-only update.
